@@ -8,6 +8,7 @@ export interface IUser extends Document {
   roles: string[];
   isVerified: boolean;
   createdAt: Date;
+  verificationToken: string;
   updatedAt: Date;
 }
 
@@ -32,6 +33,9 @@ const UserSchema: Schema<IUser> = new Schema(
     roles: {
       type: [String],
       default: ["user"],
+    },
+    verificationToken: {
+      type: String,
     },
     isVerified: {
       type: Boolean,
